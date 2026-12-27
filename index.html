@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uzum Bank — цифровой банк, который работает на вас. Мгновенные переводы без комиссии, до 20% кешбэка в Uzum Market и беспроцентная рассрочка Uzum Nasiya.">
+  <meta name="theme-color" content="#7000FF">
+  <title>Uzum Bank — Цифровой банк, который работает на вас</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23A6FC6F'/%3E%3Cpath fill='%237000FF' fill-rule='evenodd' d='M73.34 26.39A36.01 36.01 0 0 0 31.39 5.04L15.73 20.69c-3.6 3.6-5.4 5.4-6.07 7.48a9.1 9.1 0 0 0 0 5.62c.67 2.08 2.47 3.88 6.07 7.48l2.51 2.51L7.2 54.83a36 36 0 0 0 43.85 19.44l13.83-13.82c3.6-3.6 5.4-5.4 6.08-7.48.59-1.83.59-3.8 0-5.62-.68-2.07-2.48-3.88-6.08-7.48l-2.51-2.5 10.98-10.98Z' clip-rule='evenodd'/%3E%3Cpath fill='%23fff' d='M51.12 28.06c-.01-.19.17-.33.35-.29 1.08.23 2.13.44 3.16.7 1.22.32 2.42.7 3.63 1.03.17.05.23.12.23.31 0 3.76.04 7.53-.01 11.3a18 18 0 0 1-3.8 10.92 18.54 18.54 0 0 1-15.98 7.4 18.28 18.28 0 0 1-11.15-4.5 18.38 18.38 0 0 1-6.2-10.68 19.18 19.18 0 0 1-.34-3.69L21 29.87c0-.24.08-.32.3-.39a55.8 55.8 0 0 1 7-1.74c.06-.02.1.04.1.1V28c0 4.47-.01 8.95.02 13.42.01 2.25.32 4.48 1.09 6.62.6 1.7 1.5 3.21 2.85 4.44a9.3 9.3 0 0 0 4.39 2.22c2.34.5 4.67.47 6.96-.26a9.35 9.35 0 0 0 5.8-5.19c.64-1.35 1.03-2.79 1.27-4.27.27-1.64.34-3.3.34-4.95V28.06Z'/%3E%3Cpath fill='%23fff' d='M43.04 35.98h-6.59v-15.4c.69-.22 5.28-.23 6.59-.02v15.42Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('uzum-bank-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Shared inline SVG definitions (accessible, non-display:none so gradients resolve cleanly) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="chipGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF2B2"/>
+        <stop offset="35%" stop-color="#E5B84B"/>
+        <stop offset="70%" stop-color="#B88422"/>
+        <stop offset="100%" stop-color="#F6D778"/>
+      </linearGradient>
+
+      <linearGradient id="chipSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="35%" stop-color="#D4D4D8"/>
+        <stop offset="70%" stop-color="#71717A"/>
+        <stop offset="100%" stop-color="#E4E4E7"/>
+      </linearGradient>
+
+      <linearGradient id="cardPurpleSurface" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3F00A3"/>
+        <stop offset="48%" stop-color="#6B00F5"/>
+        <stop offset="100%" stop-color="#9B56FF"/>
+      </linearGradient>
+
+      <linearGradient id="cardVirtualSurface" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0D0819"/>
+        <stop offset="52%" stop-color="#29006B"/>
+        <stop offset="100%" stop-color="#5B00D6"/>
+      </linearGradient>
+
+      <linearGradient id="cardNasiyaSurface" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#091B13"/>
+        <stop offset="50%" stop-color="#170E3B"/>
+        <stop offset="100%" stop-color="#4A00BD"/>
+      </linearGradient>
+
+      <clipPath id="cardSurfaceClip">
+        <rect width="420" height="264" rx="22"/>
+      </clipPath>
+
+      <!-- Official Uzum Bank Circular Icon Mark (80x80) -->
+      <symbol id="icon-uzum-mark" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="40" fill="#A6FC6F"/>
+        <path fill="#7000FF" fill-rule="evenodd" d="M73.34 26.39A36.01 36.01 0 0 0 31.39 5.04L15.73 20.69c-3.6 3.6-5.4 5.4-6.07 7.48a9.1 9.1 0 0 0 0 5.62c.67 2.08 2.47 3.88 6.07 7.48l2.51 2.51L7.2 54.83a36 36 0 0 0 43.85 19.44l13.83-13.82c3.6-3.6 5.4-5.4 6.08-7.48.59-1.83.59-3.8 0-5.62-.68-2.07-2.48-3.88-6.08-7.48l-2.51-2.5 10.98-10.98Z" clip-rule="evenodd"/>
+        <path fill="#FFFFFF" d="M51.12 28.06c-.01-.19.17-.33.35-.29 1.08.23 2.13.44 3.16.7 1.22.32 2.42.7 3.63 1.03.17.05.23.12.23.31 0 3.76.04 7.53-.01 11.3a18 18 0 0 1-3.8 10.92 18.54 18.54 0 0 1-15.98 7.4 18.28 18.28 0 0 1-11.15-4.5 18.38 18.38 0 0 1-6.2-10.68 19.18 19.18 0 0 1-.34-3.69L21 29.87c0-.24.08-.32.3-.39a55.8 55.8 0 0 1 7-1.74c.06-.02.1.04.1.1V28c0 4.47-.01 8.95.02 13.42.01 2.25.32 4.48 1.09 6.62.6 1.7 1.5 3.21 2.85 4.44a9.3 9.3 0 0 0 4.39 2.22c2.34.5 4.67.47 6.96-.26a9.35 9.35 0 0 0 5.8-5.19c.64-1.35 1.03-2.79 1.27-4.27.27-1.64.34-3.3.34-4.95V28.06Z"/>
+        <path fill="#FFFFFF" d="M43.04 35.98h-6.59v-15.4c.69-.22 5.28-.23 6.59-.02v15.42Z"/>
+      </symbol>
+
+      <!-- Official "uzum" Wordmark Geometry for Card Top Watermark -->
+      <symbol id="uzum-card-watermark" viewBox="39.95 8.75 65.1 12.7">
+        <path fill="currentColor" d="M48.88 15.4c0 1.94-1.1 2.84-2.71 2.84-1.62 0-2.7-.88-2.7-2.83V9h-3.51v6.52c0 4.25 3.54 5.9 6.22 5.9 2.69 0 6.22-1.66 6.22-5.9V9h-3.51v6.4h-.01Z"/>
+        <path fill="currentColor" d="M66.4 11.98V9H54.97v2.97h6.77l-7.03 6.27v2.96h12.11v-2.96h-7.44l7.02-6.27Z"/>
+        <path fill="currentColor" d="M78.29 15.4c0 1.94-1.1 2.84-2.72 2.84-1.63 0-2.69-.88-2.69-2.83V9h-3.51v6.52c0 4.25 3.55 5.9 6.22 5.9s6.23-1.66 6.23-5.9V9h-3.51l-.02 6.4Z"/>
+        <path fill="currentColor" d="M99.4 8.78c-2.22 0-3.9.9-4.73 2.28-.84-1.38-2.68-2.28-4.6-2.28-3.75 0-5.7 2.4-5.7 5.35v7.09h3.5v-6.59c0-1.41.75-2.66 2.46-2.66.34-.02.69.03 1.01.16a2.44 2.44 0 0 1 1.58 2.45v6.64h3.51v-6.65c0-1.41.84-2.6 2.52-2.6 1.69 0 2.5 1.24 2.5 2.66v6.58h3.51v-7.07c0-2.96-1.81-5.35-5.58-5.35h.03v-.01Z"/>
+      </symbol>
+
+      <!-- Clean White VISA Network Wordmark -->
+      <symbol id="icon-visa-white" viewBox="0 0 90 30">
+        <path fill="#FFFFFF" d="M3.2 4.6H12.4C13.8 4.6 14.9 5.4 15.3 6.7L18.9 20.1L25.4 4.6H31.3L21.9 26H15.8L10.3 8.5C9.9 7.4 9.4 6.9 8.3 6.4C6.8 5.7 4.8 5.2 3 4.8L3.2 4.6Z"/>
+        <path fill="#FFFFFF" d="M34.5 4.6H40.2L36.2 26H30.5L34.5 4.6Z"/>
+        <path fill="#FFFFFF" d="M61.1 9.5C59.7 8.8 57.5 8.3 55.2 8.3C52.6 8.3 51.1 9.3 51 10.6C50.9 12.1 52.6 12.8 55.7 13.8C59.7 15.1 62.1 17 61.5 20.4C60.7 24.4 56.6 26.7 51 26.7C47.4 26.7 44.3 25.8 42.5 24.8L44 20.2C45.8 21.2 48.4 22.1 51.3 22.1C53.9 22.1 55.4 21.2 55.6 19.8C55.8 18.4 54.4 17.6 51.4 16.6C47.4 15.3 44.8 13.3 45.4 9.9C46.2 6.1 50.2 3.9 55.6 3.9C58.8 3.9 61.4 4.5 62.8 5.2L61.1 9.5Z"/>
+        <path fill="#FFFFFF" d="M75.5 4.6H81.4L85.4 26H80.1L79.2 21.5H72L70.1 26H64.3L75.5 4.6ZM73.6 17.3H78.3L76.9 10.1L73.6 17.3Z"/>
+      </symbol>
+
+      <!-- Reusable EMV Chip (Gold) -->
+      <symbol id="icon-emv-gold" viewBox="0 0 46 34">
+        <rect x="0.75" y="0.75" width="44.5" height="32.5" rx="6" fill="url(#chipGoldGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+        <path d="M14 1V12M14 22V33M32 1V12M32 22V33M1 12H16.5C18.5 12 19.5 13.5 19.5 15.5V18.5C19.5 20.5 18.5 22 16.5 22H1M45 12H29.5C27.5 12 26.5 13.5 26.5 15.5V18.5C26.5 20.5 27.5 22 29.5 22H45M19.5 17H26.5" stroke="rgba(90,58,8,0.58)" stroke-width="1.15" fill="none" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Reusable EMV Chip (Silver) -->
+      <symbol id="icon-emv-silver" viewBox="0 0 46 34">
+        <rect x="0.75" y="0.75" width="44.5" height="32.5" rx="6" fill="url(#chipSilverGrad)" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+        <path d="M14 1V12M14 22V33M32 1V12M32 22V33M1 12H16.5C18.5 12 19.5 13.5 19.5 15.5V18.5C19.5 20.5 18.5 22 16.5 22H1M45 12H29.5C27.5 12 26.5 13.5 26.5 15.5V18.5C26.5 20.5 27.5 22 29.5 22H45M19.5 17H26.5" stroke="rgba(45,45,55,0.5)" stroke-width="1.15" fill="none" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Reusable Contactless NFC Icon -->
+      <symbol id="icon-nfc" viewBox="0 0 24 24">
+        <path d="M6.5 15.5C7.6 13.3 7.6 10.7 6.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M10.2 17.3C11.9 14 11.9 10 10.2 6.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.82"/>
+        <path d="M13.9 19.1C16.2 14.7 16.2 9.3 13.9 4.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.92"/>
+        <path d="M17.6 20.9C20.5 15.4 20.5 8.6 17.6 3.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <!-- Ambient Mesh Glow Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--secondary"></div>
+    <div class="ambient-orb ambient-orb--emerald"></div>
+  </div>
+
+  <!-- 1. Glassmorphic Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Uzum Bank — На главную">
+        <svg class="brand-logo-svg" viewBox="0 0 176 30" fill="none" aria-hidden="true">
+          <use href="#icon-uzum-mark" x="0" y="0" width="30" height="30"/>
+          <g fill="currentColor">
+            <path d="M48.88 15.4c0 1.94-1.1 2.84-2.71 2.84-1.62 0-2.7-.88-2.7-2.83V9h-3.51v6.52c0 4.25 3.54 5.9 6.22 5.9 2.69 0 6.22-1.66 6.22-5.9V9h-3.51v6.4h-.01Z"/>
+            <path d="M66.4 11.98V9H54.97v2.97h6.77l-7.03 6.27v2.96h12.11v-2.96h-7.44l7.02-6.27Z"/>
+            <path d="M78.29 15.4c0 1.94-1.1 2.84-2.72 2.84-1.63 0-2.69-.88-2.69-2.83V9h-3.51v6.52c0 4.25 3.55 5.9 6.22 5.9s6.23-1.66 6.23-5.9V9h-3.51l-.02 6.4Z"/>
+            <path d="M99.4 8.78c-2.22 0-3.9.9-4.73 2.28-.84-1.38-2.68-2.28-4.6-2.28-3.75 0-5.7 2.4-5.7 5.35v7.09h3.5v-6.59c0-1.41.75-2.66 2.46-2.66.34-.02.69.03 1.01.16a2.44 2.44 0 0 1 1.58 2.45v6.64h3.51v-6.65c0-1.41.84-2.6 2.52-2.6 1.69 0 2.5 1.24 2.5 2.66v6.58h3.51v-7.07c0-2.96-1.81-5.35-5.58-5.35h.03v-.01Z"/>
+            <path d="M119.47 21.44c-4.21 0-7.21-1.99-7.21-6.83V5.18h3.5v5.05c1.02-.99 2.35-1.48 4.28-1.48 4.2 0 6.54 2.87 6.54 6.34 0 4.13-3.22 6.35-7.1 6.35h-.01Zm-.04-9.67c-2 0-3.51 1.38-3.51 3.32 0 1.93 1.5 3.26 3.5 3.26 2.01 0 3.56-1.35 3.56-3.26 0-1.91-1.49-3.32-3.55-3.32Z"/>
+            <path d="M142.24 16.87V8.96h-3.48l.02 1.93c-.75-1.14-2.08-2.17-4.44-2.17-4.07 0-6.15 3.16-6.15 6.32-.08 3.2 2.28 6.4 5.98 6.4 1.96 0 3.74-.88 4.6-2.4a3.02 3.02 0 0 0 3.02 2.12h2.02V18.2h-.56c-.7 0-1-.26-1-1.32v-.01Zm-7.17 1.51c-1.98 0-3.49-1.38-3.49-3.31 0-1.94 1.5-3.26 3.5-3.26 1.98 0 3.54 1.33 3.54 3.26 0 1.92-1.48 3.31-3.55 3.31Z"/>
+            <path d="M146.34 8.97h3.52v2.19h.2c.2-.41.5-.78.9-1.1.33-.27.77-.52 1.33-.76a5.7 5.7 0 0 1 2.16-.36c.72 0 1.39.1 2.02.3a4.3 4.3 0 0 1 2.72 2.57c.25.66.38 1.44.38 2.35v6.99h-3.51v-6c0-1.04-.29-1.82-.86-2.33a3.23 3.23 0 0 0-2.25-.76c-1.02 0-1.8.29-2.32.87a3.2 3.2 0 0 0-.78 2.22v6h-3.52V8.97h.01Z"/>
+            <path d="M162.1 21.17h3.51v-5.98l5.47 5.98h4.15l-5.66-6.27 5.22-5.93h-4.12l-5.05 5.71V5.2h-3.52v15.98Z"/>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#cards" class="nav-link" data-nav="cards">Карты</a>
+        <a href="#benefits" class="nav-link" data-nav="benefits">Переводы</a>
+        <a href="#showcase" class="nav-link" data-nav="showcase">Рассрочка</a>
+        <a href="#cashback" class="nav-link" data-nav="cashback">Кешбэк</a>
+        <a href="#security" class="nav-link" data-nav="security">Безопасность</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Переключить тему: день или ночь"
+          aria-pressed="false"
+          title="День / Ночь"
+        >
+          <svg class="theme-icon theme-icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--primary btn--pill header-cta" data-open-modal="purple">
+          Открыть карту
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="mobile-nav-inner">
+        <a href="#cards" class="mobile-nav-link">Карты</a>
+        <a href="#benefits" class="mobile-nav-link">Переводы</a>
+        <a href="#showcase" class="mobile-nav-link">Рассрочка</a>
+        <a href="#cashback" class="mobile-nav-link">Кешбэк</a>
+        <a href="#security" class="mobile-nav-link">Безопасность</a>
+        <button type="button" class="btn btn--primary btn--pill mobile-nav-cta" data-open-modal="purple">
+          Открыть карту
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section with Three.js Ambient Field & Interactive 3D SVG Card Stage -->
+    <section class="hero section" id="cards">
+      <canvas id="heroWebglCanvas" class="hero-webgl" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Экосистема Uzum • Лицензия ЦБ РУз № 88</span>
+          </div>
+
+          <h1 class="hero-title">
+            Цифровой банк, который <span class="text-gradient">работает на&nbsp;вас</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Мгновенные переводы без&nbsp;комиссии, до&nbsp;<strong class="accent-green-text">20% кешбэка</strong>
+            в&nbsp;Uzum Market и&nbsp;лимит до&nbsp;25&nbsp;млн сум с&nbsp;интеграцией <strong>Uzum Nasiya</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn--primary btn--lg btn--pill" data-open-modal="purple">
+              <span>Заказать карту</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <a href="#download" class="btn btn--glass btn--lg btn--pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Скачать приложение</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-pill">
+              <span class="trust-pill-value">0 сум</span>
+              <span class="trust-pill-label">Выпуск и обслуживание</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-pill">
+              <span class="trust-pill-value accent-green-text">2 мин</span>
+              <span class="trust-pill-label">Оформление онлайн</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-pill">
+              <span class="trust-pill-value">25 млн</span>
+              <span class="trust-pill-label">Лимит Uzum Nasiya</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Card Stage -->
+        <div class="hero-stage-wrap">
+          <div class="card-stage" id="heroCardStage">
+            <!-- Floating Parallax Metric Chips -->
+            <div class="float-chip float-chip--cashback" aria-hidden="true">
+              <span class="float-chip-dot"></span>
+              <span>+20% кешбэк</span>
+            </div>
+            <div class="float-chip float-chip--transfer" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              <span>0% переводы</span>
+            </div>
+            <div class="float-chip float-chip--limit" aria-hidden="true">
+              <span>25 млн сум • 0%</span>
+            </div>
+
+            <div class="card-stack" id="heroCardStack">
+              <!-- Card 1 (Front Flagship): Real Карта Uzum (Visa) -->
+              <article class="bank-card bank-card--purple" data-card-id="purple" data-slot="0">
+                <div class="card-3d-inner">
+                  <!-- FRONT -->
+                  <div class="card-face card-front" tabindex="0" role="button" aria-label="Карта Uzum Visa — нажмите, чтобы перевернуть карту">
+                    <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                      <g clip-path="url(#cardSurfaceClip)">
+                        <rect width="420" height="264" fill="url(#cardPurpleSurface)"/>
+                        <circle cx="370" cy="40" r="150" fill="#B57BFF" fill-opacity="0.22"/>
+                        <use href="#uzum-card-watermark" x="-8" y="-13" width="436" height="84" style="color: rgba(255,255,255,0.23)"/>
+                        <!-- Signature Lime-Green Core Bottom Rim -->
+                        <rect x="0" y="259.5" width="420" height="4.5" fill="#98FF4B"/>
+                      </g>
+                    </svg>
+                    <div class="card-glare" aria-hidden="true"></div>
+                    <div class="card-content card-content--real">
+                      <div class="card-mid-row">
+                        <div class="card-chip-nfc">
+                          <svg class="card-chip" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><use href="#icon-emv-silver"/></svg>
+                          <svg class="card-nfc" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-nfc"/></svg>
+                        </div>
+                      </div>
+
+                      <div class="card-bottom card-bottom--real">
+                        <div class="card-real-meta">
+                          <div class="card-number card-number--subtle" data-masked="•••• &nbsp;•••• &nbsp;•••• &nbsp;4829" data-full="4400 &nbsp;7810 &nbsp;2934 &nbsp;4829">•••• &nbsp;•••• &nbsp;•••• &nbsp;4829</div>
+                          <div class="card-meta">
+                            <div class="card-meta-group">
+                              <span class="card-meta-value">AZIZBEK KARIMOV</span>
+                            </div>
+                            <div class="card-meta-group">
+                              <span class="card-meta-value">09/29</span>
+                            </div>
+                          </div>
+                        </div>
+                        <svg class="card-network-visa" width="70" height="24" viewBox="0 0 90 30" aria-hidden="true"><use href="#icon-visa-white"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BACK -->
+                  <div class="card-face card-back" aria-hidden="true">
+                    <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                      <g clip-path="url(#cardSurfaceClip)">
+                        <rect width="420" height="264" fill="url(#cardPurpleSurface)"/>
+                        <circle cx="340" cy="215" r="120" fill="#210052" fill-opacity="0.4"/>
+                        <rect x="0" y="259.5" width="420" height="4.5" fill="#98FF4B"/>
+                      </g>
+                    </svg>
+                    <div class="card-magstripe" aria-hidden="true"></div>
+                    <div class="card-back-body">
+                      <div class="card-sign-row">
+                        <div class="card-signature-strip">
+                          <span class="signature-sample">A. Karimov</span>
+                        </div>
+                        <div class="card-cvv-box">
+                          <span class="cvv-label">CVV</span>
+                          <span class="cvv-value" data-cvv="847">•••</span>
+                          <button type="button" class="cvv-toggle" aria-label="Показать или скрыть CVV">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                              <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="card-back-footer">
+                        <div class="card-back-info">
+                          <span class="card-support-label">Поддержка 24/7</span>
+                          <span class="card-support-phone">+998 78 777 07 99</span>
+                          <span class="card-issuer">JSC «Uzum Bank» • uzumbank.uz</span>
+                        </div>
+                        <svg class="card-holo-sticker" width="32" height="32" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-uzum-mark"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Виртуальная карта Uzum (Visa Digital) -->
+              <article class="bank-card bank-card--virtual" data-card-id="virtual" data-slot="1">
+                <div class="card-3d-inner">
+                  <!-- FRONT -->
+                  <div class="card-face card-front" tabindex="0" role="button" aria-label="Виртуальная карта Uzum — нажмите, чтобы выбрать или перевернуть карту">
+                    <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                      <g clip-path="url(#cardSurfaceClip)">
+                        <rect width="420" height="264" fill="url(#cardVirtualSurface)"/>
+                        <circle cx="355" cy="52" r="145" fill="#7000FF" fill-opacity="0.32"/>
+                        <circle cx="65" cy="230" r="115" fill="#A6FC6F" fill-opacity="0.14"/>
+                        <use href="#uzum-card-watermark" x="-8" y="-13" width="436" height="84" style="color: rgba(255,255,255,0.14)"/>
+                        <rect x="0" y="259.5" width="420" height="4.5" fill="#A6FC6F"/>
+                      </g>
+                    </svg>
+                    <div class="card-glare" aria-hidden="true"></div>
+                    <div class="card-content card-content--real">
+                      <div class="card-mid-row">
+                        <div class="card-chip-nfc">
+                          <svg class="card-chip" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><use href="#icon-emv-silver"/></svg>
+                          <svg class="card-nfc" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-nfc"/></svg>
+                        </div>
+                        <span class="card-tier-pill card-tier-pill--emerald">VIRTUAL</span>
+                      </div>
+
+                      <div class="card-bottom card-bottom--real">
+                        <div class="card-real-meta">
+                          <div class="card-number card-number--subtle" data-masked="•••• &nbsp;•••• &nbsp;•••• &nbsp;3056" data-full="4400 &nbsp;7842 &nbsp;1091 &nbsp;3056">•••• &nbsp;•••• &nbsp;•••• &nbsp;3056</div>
+                          <div class="card-meta">
+                            <div class="card-meta-group">
+                              <span class="card-meta-value">MADINA RASHIDOVA</span>
+                            </div>
+                            <div class="card-meta-group">
+                              <span class="card-meta-value">04/30</span>
+                            </div>
+                          </div>
+                        </div>
+                        <svg class="card-network-visa" width="70" height="24" viewBox="0 0 90 30" aria-hidden="true"><use href="#icon-visa-white"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BACK -->
+                  <div class="card-face card-back" aria-hidden="true">
+                    <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                      <g clip-path="url(#cardSurfaceClip)">
+                        <rect width="420" height="264" fill="url(#cardVirtualSurface)"/>
+                        <circle cx="340" cy="215" r="110" fill="#A6FC6F" fill-opacity="0.14"/>
+                        <rect x="0" y="259.5" width="420" height="4.5" fill="#A6FC6F"/>
+                      </g>
+                    </svg>
+                    <div class="card-magstripe" aria-hidden="true"></div>
+                    <div class="card-back-body">
+                      <div class="card-sign-row">
+                        <div class="card-signature-strip">
+                          <span class="signature-sample">M. Rashidova</span>
+                        </div>
+                        <div class="card-cvv-box">
+                          <span class="cvv-label">CVV</span>
+                          <span class="cvv-value" data-cvv="602">•••</span>
+                          <button type="button" class="cvv-toggle" aria-label="Показать или скрыть CVV">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                              <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="card-back-footer">
+                        <div class="card-back-info">
+                          <span class="card-support-label">Динамический CVV • 24/7</span>
+                          <span class="card-support-phone">+998 78 777 07 99</span>
+                          <span class="card-issuer">JSC «Uzum Bank» • uzumbank.uz</span>
+                        </div>
+                        <svg class="card-holo-sticker" width="32" height="32" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-uzum-mark"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Карта Uzum — Рассрочка / Лимит 25 млн -->
+              <article class="bank-card bank-card--nasiya" data-card-id="nasiya" data-slot="2">
+                <div class="card-3d-inner">
+                  <!-- FRONT -->
+                  <div class="card-face card-front" tabindex="0" role="button" aria-label="Карта Uzum с лимитом 25 млн — нажмите, чтобы выбрать или перевернуть карту">
+                    <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                      <g clip-path="url(#cardSurfaceClip)">
+                        <rect width="420" height="264" fill="url(#cardNasiyaSurface)"/>
+                        <circle cx="350" cy="45" r="145" fill="#7000FF" fill-opacity="0.34"/>
+                        <circle cx="60" cy="230" r="120" fill="#A6FC6F" fill-opacity="0.16"/>
+                        <use href="#uzum-card-watermark" x="-8" y="-13" width="436" height="84" style="color: rgba(166,252,111,0.22)"/>
+                        <rect x="0" y="259.5" width="420" height="4.5" fill="#A6FC6F"/>
+                      </g>
+                    </svg>
+                    <div class="card-glare" aria-hidden="true"></div>
+                    <div class="card-content card-content--real">
+                      <div class="card-mid-row">
+                        <div class="card-chip-nfc">
+                          <svg class="card-chip" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><use href="#icon-emv-gold"/></svg>
+                          <svg class="card-nfc" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-nfc"/></svg>
+                        </div>
+                        <span class="card-tier-pill card-tier-pill--emerald">NASIYA 0%</span>
+                      </div>
+
+                      <div class="card-bottom card-bottom--real">
+                        <div class="card-real-meta">
+                          <div class="card-number card-number--subtle" data-masked="•••• &nbsp;•••• &nbsp;•••• &nbsp;9410" data-full="4400 &nbsp;7895 &nbsp;5120 &nbsp;9410">•••• &nbsp;•••• &nbsp;•••• &nbsp;9410</div>
+                          <div class="card-meta">
+                            <div class="card-meta-group">
+                              <span class="card-meta-value">TIMUR ALIMOV</span>
+                            </div>
+                            <div class="card-meta-group">
+                              <span class="card-meta-value">11/29</span>
+                            </div>
+                          </div>
+                        </div>
+                        <svg class="card-network-visa" width="70" height="24" viewBox="0 0 90 30" aria-hidden="true"><use href="#icon-visa-white"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BACK -->
+                  <div class="card-face card-back" aria-hidden="true">
+                    <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                      <g clip-path="url(#cardSurfaceClip)">
+                        <rect width="420" height="264" fill="url(#cardNasiyaSurface)"/>
+                        <circle cx="70" cy="220" r="120" fill="#7000FF" fill-opacity="0.22"/>
+                        <rect x="0" y="259.5" width="420" height="4.5" fill="#A6FC6F"/>
+                      </g>
+                    </svg>
+                    <div class="card-magstripe" aria-hidden="true"></div>
+                    <div class="card-back-body">
+                      <div class="card-sign-row">
+                        <div class="card-signature-strip">
+                          <span class="signature-sample">T. Alimov</span>
+                        </div>
+                        <div class="card-cvv-box">
+                          <span class="cvv-label">CVV</span>
+                          <span class="cvv-value" data-cvv="319">•••</span>
+                          <button type="button" class="cvv-toggle" aria-label="Показать или скрыть CVV">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                              <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="card-back-footer">
+                        <div class="card-back-info">
+                          <span class="card-support-label">Uzum Nasiya • 24/7</span>
+                          <span class="card-support-phone">+998 78 777 07 99</span>
+                          <span class="card-issuer">JSC «Uzum Bank» • uzumbank.uz</span>
+                        </div>
+                        <svg class="card-holo-sticker" width="32" height="32" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-uzum-mark"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Stage Controls & Micro-Actions -->
+          <div class="stage-controls">
+            <div class="stage-switcher" role="group" aria-label="Выбор карты на сцене">
+              <button type="button" class="stage-pill is-active" data-select-card="purple">Карта Uzum</button>
+              <button type="button" class="stage-pill" data-select-card="virtual">Виртуальная</button>
+              <button type="button" class="stage-pill" data-select-card="nasiya">Рассрочка 0%</button>
+            </div>
+
+            <div class="stage-micro-actions">
+              <button type="button" class="flip-hint-btn" id="heroFlipBtn" aria-label="Перевернуть активную карту">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                  <path d="M21 3v5h-5"/>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                  <path d="M8 16H3v5"/>
+                </svg>
+                <span>Перевернуть</span>
+              </button>
+              <button type="button" class="flip-hint-btn" id="heroPanToggleBtn" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+                <span>Показать номер</span>
+              </button>
+              <button type="button" class="flip-hint-btn" id="heroCopyBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Скопировать</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ecosystem Trust Marquee -->
+      <div class="ecosystem-ribbon" aria-label="Экосистема Uzum">
+        <div class="ribbon-track">
+          <div class="ribbon-group">
+            <span><i class="ribbon-dot"></i>Visa • сумовая и мультивалютная</span>
+            <span><i class="ribbon-dot"></i>Uzcard &amp; Humo • переводы 0%</span>
+            <span><i class="ribbon-dot"></i>Uzum Market • кешбэк до 20%</span>
+            <span><i class="ribbon-dot"></i>Google Pay &amp; Apple Pay</span>
+            <span><i class="ribbon-dot"></i>Uzum Nasiya • до 25 000 000 сум</span>
+            <span><i class="ribbon-dot"></i>Выдача карт в ПВЗ Uzum Market</span>
+          </div>
+          <div class="ribbon-group" aria-hidden="true">
+            <span><i class="ribbon-dot"></i>Visa • сумовая и мультивалютная</span>
+            <span><i class="ribbon-dot"></i>Uzcard &amp; Humo • переводы 0%</span>
+            <span><i class="ribbon-dot"></i>Uzum Market • кешбэк до 20%</span>
+            <span><i class="ribbon-dot"></i>Google Pay &amp; Apple Pay</span>
+            <span><i class="ribbon-dot"></i>Uzum Nasiya • до 25 000 000 сум</span>
+            <span><i class="ribbon-dot"></i>Выдача карт в ПВЗ Uzum Market</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bento Grid — Interactive Key Benefits -->
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-eyebrow">Преимущества Uzum Bank</span>
+          <h2 class="section-title">Банкинг, в котором <span class="text-gradient">всё работает быстрее</span></h2>
+          <p class="section-subtitle">
+            Протестируйте переводы, категории кешбэка, верификацию и чат с поддержкой прямо внутри интерактивных карточек.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Bento 1: Interactive 0% Commission Transfers -->
+          <article class="bento-card bento-card--wide glass-card" data-spotlight data-reveal>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 2l4 4-4 4"/>
+                  <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                  <path d="M7 22l-4-4 4-4"/>
+                  <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                </svg>
+              </div>
+              <div class="mini-segment" role="group" aria-label="Платёжная система получателя">
+                <button type="button" class="mini-seg-btn is-active" data-transfer-net="Uzum">Uzum</button>
+                <button type="button" class="mini-seg-btn" data-transfer-net="Uzcard">Uzcard</button>
+                <button type="button" class="mini-seg-btn" data-transfer-net="Humo">Humo</button>
+              </div>
+            </div>
+
+            <div class="bento-metric">
+              <span class="metric-number" data-count="0" data-suffix="%">0%</span>
+              <span class="metric-caption">комиссия за переводы</span>
+            </div>
+
+            <h3 class="bento-title">0% комиссия на переводы</h3>
+            <p class="bento-desc">
+              Мгновенные переводы по номеру телефона или карты между Uzum Bank, Uzcard и Humo без скрытых списаний.
+            </p>
+
+            <div class="bento-visual transfer-sandbox" id="transferSandbox">
+              <div class="transfer-flow">
+                <div class="transfer-node">
+                  <span class="transfer-avatar">AK</span>
+                  <span>Uzum • 4829</span>
+                </div>
+                <div class="transfer-beam">
+                  <span class="transfer-amount" id="transferAmountText">1 500 000 сум</span>
+                  <div class="transfer-line" id="transferBeamLine"><span></span></div>
+                  <span class="transfer-fee" id="transferStatusText">Комиссия: 0 сум</span>
+                </div>
+                <div class="transfer-node">
+                  <span class="transfer-avatar transfer-avatar--emerald" id="transferTargetBadge">MR</span>
+                  <span id="transferTargetText">Uzum • 3056</span>
+                </div>
+              </div>
+              <div class="transfer-controls">
+                <div class="transfer-presets">
+                  <button type="button" class="mini-chip" data-transfer-sum="500 000 сум">500 тыс</button>
+                  <button type="button" class="mini-chip is-active" data-transfer-sum="1 500 000 сум">1.5 млн</button>
+                  <button type="button" class="mini-chip" data-transfer-sum="5 000 000 сум">5 млн</button>
+                </div>
+                <button type="button" class="mini-action-btn" id="sendDemoTransferBtn">
+                  Перевести сейчас
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2: Interactive Up to 20% Cashback -->
+          <article class="bento-card bento-card--tall glass-card" data-spotlight data-reveal>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrap bento-icon-wrap--emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                  <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+              </div>
+              <span class="bento-tag bento-tag--emerald">Живыми деньгами</span>
+            </div>
+
+            <div class="bento-metric">
+              <span class="metric-prefix">до</span>
+              <span class="metric-number accent-green-text" data-count="20" data-suffix="%">20%</span>
+              <span class="metric-caption">кешбэк на покупки</span>
+            </div>
+
+            <h3 class="bento-title">До 20% кешбэк в Uzum</h3>
+            <p class="bento-desc">
+              Выберите категорию, чтобы увидеть живой возврат средств с покупки на 400 000 сум.
+            </p>
+
+            <div class="cashback-categories" role="group" aria-label="Категории кешбэка">
+              <button type="button" class="cat-pill is-active" data-cat-rate="20" data-cat-name="Uzum Market">
+                <span>Uzum Market</span><strong>20%</strong>
+              </button>
+              <button type="button" class="cat-pill" data-cat-rate="15" data-cat-name="Uzum Tezkor">
+                <span>Uzum Tezkor</span><strong>15%</strong>
+              </button>
+              <button type="button" class="cat-pill" data-cat-rate="10" data-cat-name="Транспорт и АЗС">
+                <span>Транспорт/АЗС</span><strong>10%</strong>
+              </button>
+              <button type="button" class="cat-pill" data-cat-rate="5" data-cat-name="Аптеки и кафе">
+                <span>Аптеки и кафе</span><strong>5%</strong>
+              </button>
+            </div>
+            <div class="cat-preview-note" id="catPreviewNote">
+              Покупка 400 000 сум в <strong>Uzum Market</strong> → <span class="accent-green-text">+80 000 сум</span> на карту
+            </div>
+          </article>
+
+          <!-- Bento 3: Interactive 2-Minute Onboarding -->
+          <article class="bento-card bento-card--medium glass-card" data-spotlight data-reveal>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <span class="bento-tag">Без очередей</span>
+            </div>
+
+            <div class="bento-metric">
+              <span class="metric-number" data-count="2" data-suffix=" мин">2 мин</span>
+              <span class="metric-caption">онлайн-оформление</span>
+            </div>
+
+            <h3 class="bento-title">Мгновенное оформление</h3>
+            <p class="bento-desc" id="onboardingStepDesc">
+              Подтвердите личность по лицу через MyID в приложении — без бумажных анкет и визитов в банк.
+            </p>
+
+            <div class="onboarding-steps" role="group" aria-label="Этапы оформления карты">
+              <button type="button" class="ob-step is-active" data-ob-step="1"><span>1</span>MyID</button>
+              <div class="ob-line"></div>
+              <button type="button" class="ob-step" data-ob-step="2"><span>2</span>Карта</button>
+              <div class="ob-line"></div>
+              <button type="button" class="ob-step" data-ob-step="3"><span>3</span>Готово</button>
+            </div>
+          </article>
+
+          <!-- Bento 4: Interactive 24/7 Support Chat -->
+          <article class="bento-card bento-card--wide glass-card" data-spotlight data-reveal>
+            <div class="bento-card-top">
+              <div class="bento-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <span class="bento-tag">Средний ответ 25 сек</span>
+            </div>
+
+            <div class="bento-metric">
+              <span class="metric-number" data-count="24" data-suffix="/7">24/7</span>
+              <span class="metric-caption">поддержка в приложении</span>
+            </div>
+
+            <h3 class="bento-title">Поддержка 24/7 прямо в чате</h3>
+            <p class="bento-desc">
+              Нажмите на частый вопрос — специалист моментально подскажет условия по карте или рассрочке.
+            </p>
+
+            <div class="support-chat-preview">
+              <div class="chat-msg chat-msg--user" id="supportUserMsg">Можно увеличить лимит рассрочки?</div>
+              <div class="chat-msg chat-msg--agent" id="supportAgentMsg">
+                <span class="chat-agent-dot"></span>
+                <span id="supportAgentText">Готово! Лимит обновлён до 25 000 000 сум на 30 дней без переплат.</span>
+              </div>
+              <div class="chat-quick-prompts" role="group" aria-label="Быстрые вопросы в поддержку">
+                <button type="button" class="mini-chip is-active" data-chat-q="Можно увеличить лимит рассрочки?" data-chat-a="Готово! Лимит обновлён до 25 000 000 сум на 30 дней без переплат.">Лимит 25 млн</button>
+                <button type="button" class="mini-chip" data-chat-q="Где забрать пластиковую карту?" data-chat-a="В любом пункте выдачи Uzum Market — выпуск и доставка 0 сум.">Где забрать пластик?</button>
+                <button type="button" class="mini-chip" data-chat-q="Работает ли за границей?" data-chat-a="Да! Карта Uzum на базе Visa работает по всему миру и в Google Pay / Apple Pay.">Оплата за границей</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Card Showcase — Real-Time Three.js 3D Physical Card Studio -->
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-eyebrow">Three.js 3D Студия • Линейка карт</span>
+          <h2 class="section-title">Изучите карту <span class="text-gradient">в реальном 3D</span></h2>
+          <p class="section-subtitle">
+            Зажмите и вращайте 3D-модель на 360° в любом направлении, оцените фирменную лаймовую кромку и сравните тарифы.
+          </p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="Сравнение карт Uzum Bank">
+          <button
+            type="button"
+            class="showcase-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-showcase-tab="debit"
+          >
+            Карта Uzum (Visa)
+          </button>
+          <button
+            type="button"
+            class="showcase-tab"
+            role="tab"
+            aria-selected="false"
+            data-showcase-tab="virtual"
+          >
+            Виртуальная карта
+          </button>
+          <button
+            type="button"
+            class="showcase-tab"
+            role="tab"
+            aria-selected="false"
+            data-showcase-tab="installment"
+          >
+            Лимит 25 млн и Рассрочка
+          </button>
+        </div>
+
+        <div class="showcase-panel glass-card" data-spotlight>
+          <!-- Left: Interactive Three.js 360° WebGL Card Studio -->
+          <div class="showcase-visual">
+            <div class="webgl-card-stage" id="showcaseWebglStage">
+              <canvas
+                id="showcaseWebglCanvas"
+                class="showcase-webgl-canvas"
+                tabindex="0"
+                role="img"
+                aria-label="Интерактивная 3D-модель карты Uzum Bank. Перетаскивайте мышью или используйте клавиши со стрелками для вращения на 360 градусов."
+              ></canvas>
+
+              <div class="webgl-badge-overlay" id="webglBadgeOverlay" aria-hidden="true">
+                <span class="webgl-live-dot"></span>
+                <span>WebGL 3D • Тяните для вращения 360°</span>
+              </div>
+
+              <!-- Seamless CSS+SVG Fallback if WebGL unavailable -->
+              <div class="showcase-card-stage showcase-fallback" id="showcaseFallbackWrap" hidden>
+                <article class="bank-card bank-card--showcase" id="showcaseCard">
+                  <div class="card-3d-inner" id="showcaseCardInner">
+                    <div class="card-face card-front" tabindex="0" role="button" aria-label="Интерактивная 3D карта — нажмите, чтобы перевернуть">
+                      <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                        <g clip-path="url(#cardSurfaceClip)">
+                          <rect id="showcaseBgRect" width="420" height="264" fill="url(#cardPurpleSurface)"/>
+                          <circle id="showcaseOrb1" cx="365" cy="44" r="148" fill="#B57BFF" fill-opacity="0.24"/>
+                          <circle id="showcaseOrb2" cx="62" cy="220" r="120" fill="#210052" fill-opacity="0.22"/>
+                          <use id="showcaseWatermark" href="#uzum-card-watermark" x="-8" y="-13" width="436" height="84" style="color: rgba(255,255,255,0.23)"/>
+                          <rect id="showcaseRimBar" x="0" y="259.5" width="420" height="4.5" fill="#98FF4B"/>
+                        </g>
+                      </svg>
+                      <div class="card-glare" aria-hidden="true"></div>
+                      <div class="card-content card-content--real">
+                        <div class="card-mid-row">
+                          <div class="card-chip-nfc">
+                            <svg class="card-chip" width="46" height="34" viewBox="0 0 46 34" aria-hidden="true">
+                              <use id="showcaseChipUse" href="#icon-emv-silver"/>
+                            </svg>
+                            <svg class="card-nfc" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-nfc"/></svg>
+                          </div>
+                          <span class="card-tier-pill" id="showcaseTierPill" hidden>DEBIT</span>
+                        </div>
+                        <div class="card-bottom card-bottom--real">
+                          <div class="card-real-meta">
+                            <div class="card-number card-number--subtle" id="showcaseNumber">•••• &nbsp;•••• &nbsp;•••• &nbsp;7194</div>
+                            <div class="card-meta">
+                              <div class="card-meta-group">
+                                <span class="card-meta-value" id="showcaseHolder">SARDORBEK YUSUPOV</span>
+                              </div>
+                              <div class="card-meta-group">
+                                <span class="card-meta-value" id="showcaseExpiry">11/29</span>
+                              </div>
+                            </div>
+                          </div>
+                          <svg class="card-network-visa" width="70" height="24" viewBox="0 0 90 30" aria-hidden="true"><use href="#icon-visa-white"/></svg>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="card-face card-back" aria-hidden="true">
+                      <svg class="card-bg-svg" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+                        <g clip-path="url(#cardSurfaceClip)">
+                          <rect id="showcaseBackRect" width="420" height="264" fill="url(#cardPurpleSurface)"/>
+                          <circle cx="80" cy="210" r="120" fill="#18003E" fill-opacity="0.38"/>
+                          <rect id="showcaseBackRimBar" x="0" y="259.5" width="420" height="4.5" fill="#98FF4B"/>
+                        </g>
+                      </svg>
+                      <div class="card-magstripe" aria-hidden="true"></div>
+                      <div class="card-back-body">
+                        <div class="card-sign-row">
+                          <div class="card-signature-strip">
+                            <span class="signature-sample" id="showcaseSignature">S. Yusupov</span>
+                          </div>
+                          <div class="card-cvv-box">
+                            <span class="cvv-label">CVV</span>
+                            <span class="cvv-value" id="showcaseCvvValue" data-cvv="514">•••</span>
+                            <button type="button" class="cvv-toggle" aria-label="Показать или скрыть CVV">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="card-back-footer">
+                          <div class="card-back-info">
+                            <span class="card-support-label" id="showcaseBackLabel">Линия заботы 24/7</span>
+                            <span class="card-support-phone">+998 78 777 07 99</span>
+                            <span class="card-issuer">JSC «Uzum Bank» • uzumbank.uz</span>
+                          </div>
+                          <svg class="card-holo-sticker" width="32" height="32" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-uzum-mark"/></svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- 3D Studio Camera & Inspection Controls -->
+            <div class="webgl-controls" role="group" aria-label="Управление 3D-камерой карты">
+              <button type="button" class="studio-btn is-active" data-cam-angle="front">Лицевая</button>
+              <button type="button" class="studio-btn" data-cam-angle="edge">Лайм-торец</button>
+              <button type="button" class="studio-btn" data-cam-angle="back">Оборот</button>
+              <button type="button" class="studio-btn" id="showcaseAutoSpinBtn" aria-pressed="false">360° Тур</button>
+              <button type="button" class="studio-btn" id="showcaseCvvToggle3D" aria-pressed="false">Показать CVV</button>
+            </div>
+          </div>
+
+          <!-- Right: Live Card Details -->
+          <div class="showcase-details" id="showcaseDetails">
+            <div class="showcase-badge-row">
+              <span class="showcase-type-pill" id="showcaseTypePill">Хит экосистемы</span>
+              <span class="showcase-fee-pill" id="showcaseFeePill">0 сум обслуживание</span>
+            </div>
+
+            <h3 class="showcase-card-title" id="showcaseCardTitle">Карта Uzum (Visa)</h3>
+            <p class="showcase-card-desc" id="showcaseCardDesc">
+              Флагманская сумовая дебетовая карта с фирменным дизайном Uzum, бесплатным обслуживанием, переводами без комиссии и кешбэком до 20%.
+            </p>
+
+            <div class="showcase-specs" id="showcaseSpecs">
+              <div class="spec-item">
+                <span class="spec-label">Кешбэк</span>
+                <strong class="spec-value accent-green-text" id="specCashback">до 20%</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Переводы</span>
+                <strong class="spec-value" id="specTransfers">0% между Uzum</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Выпуск</span>
+                <strong class="spec-value" id="specIssue">Бесплатно (ПВЗ Uzum)</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Кошельки</span>
+                <strong class="spec-value" id="specLimit">Google Pay • Apple Pay</strong>
+              </div>
+            </div>
+
+            <ul class="showcase-features" id="showcaseFeatures">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Бесплатный выпуск, пополнение с любых карт и обслуживание 0 сум</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Получение пластика в ближайшем пункте выдачи Uzum Market</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Доступ к лимиту до 25 000 000 сум прямо на карту в приложении</span>
+              </li>
+            </ul>
+
+            <div class="showcase-actions">
+              <button type="button" class="btn btn--primary btn--pill btn--lg" id="showcaseOrderBtn" data-open-modal="purple">
+                Оформить Карту Uzum
+              </button>
+              <button type="button" class="btn btn--glass btn--pill" id="compareToggleBtn" aria-expanded="false" aria-controls="compareDrawer">
+                Сравнить все 3 карты
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Comparison Table -->
+        <div class="compare-drawer glass-card" id="compareDrawer" hidden>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Параметр</th>
+                  <th>Карта Uzum (Visa)</th>
+                  <th>Виртуальная карта</th>
+                  <th>Лимит 25 млн / Nasiya</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Выпуск и обслуживание</td>
+                  <td><strong>0 сум</strong></td>
+                  <td><strong>0 сум</strong></td>
+                  <td><strong>0 сум</strong></td>
+                </tr>
+                <tr>
+                  <td>Формат и получение</td>
+                  <td>Пластик в ПВЗ Uzum + приложение</td>
+                  <td>Моментально за 10 сек</td>
+                  <td>Моментально на карту</td>
+                </tr>
+                <tr>
+                  <td>Кешбэк в экосистеме</td>
+                  <td class="accent-green-text"><strong>до 20%</strong></td>
+                  <td class="accent-green-text"><strong>до 20%</strong></td>
+                  <td>до 20% (при оплате картой)</td>
+                </tr>
+                <tr>
+                  <td>Лимит и рассрочка</td>
+                  <td>Микрозайм до 25 млн сум</td>
+                  <td>Безопасные лимиты в сети</td>
+                  <td><strong>0% на 30 дней / до 12 мес</strong></td>
+                </tr>
+                <tr>
+                  <td>Бесконтактная оплата</td>
+                  <td>NFC, Google Pay, Apple Pay</td>
+                  <td>Google Pay, Apple Pay</td>
+                  <td>Uzum Pay, QR, Uzum Market</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Cashback Calculator -->
+    <section class="section calculator-section" id="cashback">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-eyebrow">Калькулятор выгоды</span>
+          <h2 class="section-title">Сколько кешбэка <span class="text-gradient">вернётся вам</span></h2>
+          <p class="section-subtitle">
+            Двигайте слайдер ежемесячных трат в сумах и узнайте реальную сумму кешбэка живыми деньгами на карту.
+          </p>
+        </div>
+
+        <div class="calculator-shell glass-card" data-spotlight data-reveal>
+          <div class="calc-controls">
+            <div class="calc-header-row">
+              <label for="spendRange" class="calc-label">Ваши траты в месяц</label>
+              <output for="spendRange" class="calc-spend-output" id="spendOutput">7 500 000 сум</output>
+            </div>
+
+            <div class="range-wrap">
+              <input
+                type="range"
+                id="spendRange"
+                class="calc-range"
+                min="500000"
+                max="50000000"
+                step="500000"
+                value="7500000"
+                aria-label="Ежемесячные расходы в сумах"
+              >
+              <div class="range-scale" aria-hidden="true">
+                <span>500 тыс</span>
+                <span>15 млн</span>
+                <span>30 млн</span>
+                <span>50 млн</span>
+              </div>
+            </div>
+
+            <div class="calc-presets" role="group" aria-label="Быстрый выбор суммы">
+              <button type="button" class="preset-chip" data-spend="3000000">3 млн</button>
+              <button type="button" class="preset-chip is-active" data-spend="7500000">7.5 млн</button>
+              <button type="button" class="preset-chip" data-spend="15000000">15 млн</button>
+              <button type="button" class="preset-chip" data-spend="30000000">30 млн</button>
+            </div>
+
+            <div class="calc-profile-block">
+              <span class="calc-sub-label">Сценарий покупок</span>
+              <div class="profile-pills" role="group" aria-label="Сценарий трат">
+                <button type="button" class="profile-pill is-active" data-profile="balanced">
+                  <strong>Сбалансированный</strong>
+                  <span>Маркет 25% • Город 35% • База 40%</span>
+                </button>
+                <button type="button" class="profile-pill" data-profile="market">
+                  <strong>Шопинг в Uzum</strong>
+                  <span>Маркет 50% • Город 25% • База 25%</span>
+                </button>
+                <button type="button" class="profile-pill" data-profile="daily">
+                  <strong>Каждый день</strong>
+                  <span>Маркет 15% • Город 40% • База 45%</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-equivalents" aria-live="polite">
+              <span class="calc-sub-label">Что покроет кешбэк за год:</span>
+              <div class="eq-pills">
+                <span class="eq-pill" id="eqDelivery">~41 бесплатных заказов в Tezkor</span>
+                <span class="eq-pill" id="eqMobile">Связь и интернет на весь год</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-result-card calc-result-card--primary">
+              <span class="result-label">Кешбэк в месяц</span>
+              <strong class="result-value accent-green-text" id="monthlyCashback">+697 500 сум</strong>
+              <span class="result-rate-badge" id="effectiveRateBadge">Эффективная ставка: 9.3%</span>
+            </div>
+
+            <div class="calc-result-card calc-result-card--secondary">
+              <span class="result-label">Выгода за 12 месяцев</span>
+              <strong class="result-value" id="yearlyCashback">+8 370 000 сум</strong>
+            </div>
+
+            <div class="calc-breakdown">
+              <div class="breakdown-bar" aria-hidden="true">
+                <span class="bar-seg bar-seg--market" id="barMarket" style="width: 54%"></span>
+                <span class="bar-seg bar-seg--partners" id="barPartners" style="width: 34%"></span>
+                <span class="bar-seg bar-seg--base" id="barBase" style="width: 12%"></span>
+              </div>
+              <ul class="breakdown-list">
+                <li>
+                  <span class="bd-dot bd-dot--market"></span>
+                  <span>Uzum Market (20%)</span>
+                  <strong id="valMarket">+375 000 сум</strong>
+                </li>
+                <li>
+                  <span class="bd-dot bd-dot--partners"></span>
+                  <span>Кафе, аптеки и АЗС (10%)</span>
+                  <strong id="valPartners">+262 500 сум</strong>
+                </li>
+                <li>
+                  <span class="bd-dot bd-dot--base"></span>
+                  <span>Все остальные покупки (2%)</span>
+                  <strong id="valBase">+60 000 сум</strong>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--pill calc-cta" data-open-modal="purple">
+              Начать копить кешбэк
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Security & Trust Section -->
+    <section class="section security-section" id="security">
+      <div class="container">
+        <div class="section-head section-head--compact" data-reveal>
+          <span class="section-eyebrow">Защита средств и данных</span>
+          <h2 class="section-title">Безопасность банковского уровня</h2>
+        </div>
+
+        <div class="security-grid">
+          <div class="security-card glass-card" data-spotlight data-reveal>
+            <div class="sec-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>3D Secure 2.0</h3>
+            <p>Каждая онлайн-операция подтверждается мгновенным push-кодом или биометрией в приложении.</p>
+          </div>
+
+          <div class="security-card glass-card" data-spotlight data-reveal>
+            <div class="sec-head-row">
+              <div class="sec-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <button type="button" class="freeze-pill" id="demoFreezeBtn" aria-pressed="false">
+                <span class="freeze-dot"></span>
+                <span id="demoFreezeLabel">Карта активна</span>
+              </button>
+            </div>
+            <h3>Заморозка в 1 тап</h3>
+            <p>Нажмите на статус выше: так же мгновенно вы можете заморозить и разморозить карту в приложении.</p>
+          </div>
+
+          <div class="security-card glass-card" data-spotlight data-reveal>
+            <div class="sec-head-row">
+              <div class="sec-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <button type="button" class="dyn-cvv-btn" id="dynCvvBtn" aria-label="Сгенерировать новый динамический CVV">
+                <span>CVV: <strong id="dynCvvDisplay">742</strong></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                  <polyline points="21 3 21 9 15 9"/>
+                </svg>
+              </button>
+            </div>
+            <h3>Динамический CVV</h3>
+            <p>Виртуальные карты защищают основной счёт при оплате на зарубежных сервисах и маркетплейсах.</p>
+          </div>
+
+          <div class="security-card glass-card" data-spotlight data-reveal>
+            <div class="sec-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </div>
+            <h3>Государственная гарантия</h3>
+            <p>АО «Uzum Bank» действует на основании лицензии Центрального банка Республики Узбекистан № 88.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Accordion -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-head section-head--compact" data-reveal>
+          <span class="section-eyebrow">Частые вопросы</span>
+          <h2 class="section-title">Всё о карте и сервисах</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass-card" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq1">
+              <span>Сколько стоит открытие и обслуживание карты Uzum?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" id="faq1" hidden>
+              <p>Открытие виртуальной карты и выпуск пластиковой карты Uzum Visa полностью бесплатны — 0 сум за выпуск и 0 сум за ежемесячное обслуживание.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq2">
+              <span>Где можно получить пластиковую карту Uzum?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" id="faq2" hidden>
+              <p>Заберите пластиковую карту в любом удобном пункте выдачи заказов Uzum Market по всему Узбекистану — сразу после уведомления о готовности в приложении.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3">
+              <span>Работает ли карта с Apple Pay, Google Pay, Uzcard и Humo?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" id="faq3" hidden>
+              <p>Да! Карта Uzum выпускается на базе Visa и поддерживает добавление в Apple Pay и Google Pay, а в приложении Uzum Bank вы можете свободно привязывать карты Uzcard и Humo и переводить средства без комиссии.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq4">
+              <span>Как работает лимит до 25 000 000 сум без переплат?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" id="faq4" hidden>
+              <p>Пройдите быстрый скоринг в приложении за 2 минуты и получите персональный лимит до 25 млн сум прямо на карту: используйте его на 30 дней без переплат или оформите рассрочку Uzum Nasiya до 12 месяцев.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. App Download CTA -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-banner" data-reveal>
+          <div class="download-glow" aria-hidden="true"></div>
+          <div class="download-content">
+            <span class="download-eyebrow">Мобильное приложение Uzum Bank</span>
+            <h2 class="download-title">Откройте карту онлайн за&nbsp;2&nbsp;минуты</h2>
+            <p class="download-desc">
+              Управляйте картами, отслеживайте кешбэк, переводите деньги без комиссии и оплачивайте покупки в рассрочку прямо со смартфона.
+            </p>
+
+            <div class="store-badges">
+              <a href="#download" class="store-badge" data-store="App Store" aria-label="Загрузите в App Store">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.63.73-1.18 1.91-1.03 3.04 1.1.08 2.21-.55 2.89-1.37Z"/>
+                </svg>
+                <span class="store-badge-text">
+                  <small>Загрузите в</small>
+                  <strong>App Store</strong>
+                </span>
+              </a>
+
+              <a href="#download" class="store-badge" data-store="Google Play" aria-label="Доступно в Google Play">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.46-1.186V3c0-.448.168-.865.46-1.186Z" fill="#00D2FF"/>
+                  <path d="M17.278 8.515L13.793 12l3.485 3.485 3.937-2.248c.78-.446.78-1.57 0-2.016l-3.937-2.706Z" fill="#FFBE00"/>
+                  <path d="M17.278 15.485L13.793 12 3.61 22.186c.38.414.996.526 1.546.212l12.122-6.913Z" fill="#FF3A44"/>
+                  <path d="M17.278 8.515L5.156 1.602C4.606 1.288 3.99 1.4 3.61 1.814L13.793 12l3.485-3.485Z" fill="#00E676"/>
+                </svg>
+                <span class="store-badge-text">
+                  <small>Доступно в</small>
+                  <strong>Google Play</strong>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-qr-wrap">
+            <div class="qr-card">
+              <svg class="qr-svg" viewBox="0 0 140 140" role="img" aria-label="QR-код для скачивания приложения Uzum Bank">
+                <rect width="140" height="140" rx="14" fill="#FFFFFF"/>
+                <rect x="12" y="12" width="34" height="34" rx="6" fill="none" stroke="#111115" stroke-width="5"/>
+                <rect x="21" y="21" width="16" height="16" rx="3" fill="#7000FF"/>
+                <rect x="94" y="12" width="34" height="34" rx="6" fill="none" stroke="#111115" stroke-width="5"/>
+                <rect x="103" y="21" width="16" height="16" rx="3" fill="#111115"/>
+                <rect x="12" y="94" width="34" height="34" rx="6" fill="none" stroke="#111115" stroke-width="5"/>
+                <rect x="21" y="103" width="16" height="16" rx="3" fill="#111115"/>
+                <g fill="#111115">
+                  <rect x="56" y="12" width="7" height="7" rx="1.5"/>
+                  <rect x="68" y="12" width="7" height="7" rx="1.5"/>
+                  <rect x="80" y="12" width="7" height="7" rx="1.5"/>
+                  <rect x="56" y="24" width="7" height="7" rx="1.5"/>
+                  <rect x="74" y="24" width="13" height="7" rx="1.5"/>
+                  <rect x="56" y="36" width="14" height="7" rx="1.5"/>
+                  <rect x="80" y="36" width="7" height="7" rx="1.5"/>
+                  <rect x="12" y="54" width="7" height="7" rx="1.5"/>
+                  <rect x="24" y="54" width="13" height="7" rx="1.5"/>
+                  <rect x="42" y="54" width="7" height="7" rx="1.5"/>
+                  <rect x="94" y="54" width="14" height="7" rx="1.5"/>
+                  <rect x="114" y="54" width="14" height="7" rx="1.5"/>
+                  <rect x="12" y="68" width="14" height="7" rx="1.5"/>
+                  <rect x="34" y="68" width="14" height="7" rx="1.5"/>
+                  <rect x="92" y="68" width="7" height="7" rx="1.5"/>
+                  <rect x="106" y="68" width="14" height="7" rx="1.5"/>
+                  <rect x="12" y="80" width="7" height="7" rx="1.5"/>
+                  <rect x="26" y="80" width="14" height="7" rx="1.5"/>
+                  <rect x="94" y="80" width="14" height="7" rx="1.5"/>
+                  <rect x="118" y="80" width="10" height="7" rx="1.5"/>
+                  <rect x="56" y="94" width="7" height="14" rx="1.5"/>
+                  <rect x="69" y="94" width="13" height="7" rx="1.5"/>
+                  <rect x="88" y="94" width="13" height="13" rx="2"/>
+                  <rect x="108" y="94" width="7" height="7" rx="1.5"/>
+                  <rect x="121" y="94" width="7" height="14" rx="1.5"/>
+                  <rect x="69" y="107" width="7" height="7" rx="1.5"/>
+                  <rect x="108" y="107" width="7" height="7" rx="1.5"/>
+                  <rect x="56" y="120" width="14" height="7" rx="1.5"/>
+                  <rect x="76" y="120" width="14" height="7" rx="1.5"/>
+                  <rect x="96" y="120" width="13" height="7" rx="1.5"/>
+                  <rect x="116" y="120" width="12" height="7" rx="1.5"/>
+                </g>
+                <rect x="52" y="52" width="36" height="36" rx="18" fill="#FFFFFF"/>
+                <use href="#icon-uzum-mark" x="54" y="54" width="32" height="32"/>
+              </svg>
+              <span class="qr-caption">Наведите камеру смартфона</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Legal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand-logo" aria-label="Uzum Bank">
+            <svg class="brand-footer-svg" viewBox="0 0 226 80" fill="none" aria-hidden="true">
+              <use href="#icon-uzum-mark" x="0" y="0" width="80" height="80"/>
+              <path fill="currentColor" fill-rule="evenodd" d="M214.9 8c-4.45 0-7.8 1.8-9.47 4.56-1.7-2.75-5.38-4.56-9.2-4.56-7.5 0-11.42 4.78-11.42 10.7v14.18h7.03V19.7c0-2.83 1.48-5.32 4.9-5.32.69-.04 1.38.07 2.03.31a4.9 4.9 0 0 1 3.15 4.9v13.29h7.03v-13.3c0-2.83 1.67-5.21 5.04-5.21s5 2.49 5 5.32v13.18H226V18.72c0-5.91-3.63-10.7-11.18-10.7h.07V8Zm-66.03.46v5.94l-14.03 12.53h14.9v5.94h-24.25v-5.94l14.07-12.53h-13.53V8.46h22.84Zm18.34 18.46c3.26 0 5.45-1.8 5.45-5.67l.04-12.79h7.03V21.5c0 8.48-7.12 11.82-12.46 11.82-5.35 0-12.45-3.32-12.45-11.82V8.46h7.03v12.8c0 3.9 2.1 5.66 5.37 5.66Zm-58.79 0c3.23 0 5.42-1.8 5.42-5.67h.02V8.46h7.02V21.5c0 8.48-7.06 11.82-12.43 11.82C103.07 33.32 96 30 96 21.5V8.46h7.02v12.8c0 3.9 2.17 5.66 5.4 5.66Zm47.64 36.9V48h-6.96l.03 3.86c-1.5-2.27-4.16-4.34-8.89-4.34-8.13 0-12.3 6.33-12.3 12.65-.15 6.4 4.57 12.79 11.97 12.79 3.92 0 7.47-1.76 9.19-4.78a6.04 6.04 0 0 0 6.06 4.21h4.02v-5.9h-1.11c-1.38 0-2.01-.52-2.01-2.64v-.03Zm-14.35 3.02c-3.97 0-6.98-2.75-6.98-6.62s3.01-6.53 6.98-6.53c3.98 0 7.1 2.68 7.1 6.53 0 3.84-2.97 6.62-7.1 6.62ZM96.08 59.3c0 9.69 6 13.66 14.42 13.66v.01h.04c7.76 0 14.19-4.45 14.19-12.71 0-6.94-4.68-12.67-13.07-12.67-3.86 0-6.54.98-8.55 2.96V40.44h-7.03V59.3Zm7.32.96c0-3.87 3.03-6.63 7.03-6.63 4.12 0 7.1 2.8 7.1 6.63 0 3.82-3.1 6.52-7.1 6.52-4.02 0-7.03-2.65-7.03-6.52Zm92.38 12.16h7.01V60.46l10.93 11.96h8.3L210.7 59.88l10.46-11.86h-8.24L202.8 59.45V40.47h-7.02v31.95Zm-24.48-24.4H164.23v24.36h7.04v-12c0-1.8.53-3.29 1.56-4.44 1.06-1.16 2.6-1.75 4.64-1.75 1.86 0 3.36.5 4.5 1.53 1.15 1.02 1.7 2.57 1.7 4.66v12h7.05V58.4c0-1.82-.27-3.39-.79-4.7a8.6 8.6 0 0 0-2.16-3.25 8.74 8.74 0 0 0-3.27-1.88c-1.26-.4-2.59-.6-4.03-.6-1.78 0-3.21.25-4.33.71-1.11.48-2 .99-2.65 1.53a6.96 6.96 0 0 0-1.8 2.19h-.4v-4.38Z" clip-rule="evenodd"/>
+            </svg>
+          </a>
+          <p class="footer-tagline">
+            Цифровой банк экосистемы Uzum. Быстрые переводы, кешбэк и рассрочка для комфортной жизни.
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4>Продукты</h4>
+            <a href="#cards">Карты Uzum Bank</a>
+            <a href="#showcase">Карта Uzum (Visa)</a>
+            <a href="#showcase">Виртуальная карта</a>
+            <a href="#showcase">Лимит 25 млн / Nasiya</a>
+          </div>
+          <div class="footer-col">
+            <h4>Сервисы</h4>
+            <a href="#benefits">Переводы 0%</a>
+            <a href="#cashback">Калькулятор кешбэка</a>
+            <a href="#security">Безопасность</a>
+            <a href="#faq">Частые вопросы</a>
+          </div>
+          <div class="footer-col">
+            <h4>Контакты</h4>
+            <a href="tel:+998787770799">+998 78 777 07 99</a>
+            <span>support@uzumbank.uz</span>
+            <span>г. Ташкент, ул. Т. Шевченко, 21</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-legal">
+          © 2026 АО «Uzum Bank» (JSC "Uzum Bank"). Лицензия Центрального банка Республики Узбекистан № 88. Все права защищены.
+        </p>
+        <div class="footer-socials" aria-label="Социальные сети">
+          <a href="#download" class="social-btn" aria-label="Telegram Uzum Bank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.9 4.6c.3-1.2-.8-2.2-1.9-1.7L2.9 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.6 4.7 3.5c.9.7 2.2.2 2.4-.9L21.9 4.6ZM9.3 13.1l8.6-5.4-6.8 6.5-.3 3.1-1.5-4.2Z"/>
+            </svg>
+          </a>
+          <a href="#download" class="social-btn" aria-label="Instagram Uzum Bank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Card Application Modal -->
+  <div class="modal-backdrop" id="orderModal" hidden aria-hidden="true">
+    <div class="modal-dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div id="modalFormState">
+        <div class="modal-head">
+          <svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-uzum-mark"/></svg>
+          <div>
+            <h3 id="modalTitle">Оформление карты за 2 минуты</h3>
+            <p>Бесплатный выпуск и выдача в любом ПВЗ Uzum Market</p>
+          </div>
+        </div>
+
+        <form id="orderForm" class="order-form" novalidate>
+          <div class="form-field">
+            <label for="cardSelect">Выберите карту</label>
+            <select id="cardSelect" name="cardType">
+              <option value="purple">Карта Uzum (Visa — пластиковая)</option>
+              <option value="virtual">Виртуальная карта Uzum (выпуск за 10 сек)</option>
+              <option value="installment">Карта Uzum с лимитом до 25 млн / Uzum Nasiya</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="fullName">Имя и фамилия</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Азизбек Каримов" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phoneInput">Номер телефона</label>
+            <input type="tel" id="phoneInput" name="phone" placeholder="+998 90 123 45 67" required>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--primary btn--pill btn--lg form-submit">
+            Отправить заявку
+          </button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с условиями дистанционного обслуживания АО «Uzum Bank».</p>
+        </form>
+      </div>
+
+      <div id="modalSuccessState" class="modal-success" hidden>
+        <div class="success-icon-ring">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3>Заявка принята!</h3>
+        <p id="modalSuccessText">Мы отправили SMS со ссылкой для завершения верификации MyID в приложении Uzum Bank.</p>
+        <button type="button" class="btn btn--primary btn--pill" id="modalDoneBtn">Отлично</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
